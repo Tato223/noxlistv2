@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --bg-color: #191919;
+  --header-color: #862635;
+}
+
+html {
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  max-height: fit-content;
+}
