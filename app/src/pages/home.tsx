@@ -5,8 +5,8 @@ export default function Home() {
   return (
     <div>
       <Header />
-      <main className="grid grid-cols-4 h-full">
-        <aside className="col-span-1 y-full">
+      <main className="grid grid-cols-4 max-h-screen h-screen">
+        <aside className="col-span-1 h-8/10">
           <Sidebar />
         </aside>
         <div className="col-span-3">
