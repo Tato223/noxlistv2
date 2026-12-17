@@ -1,19 +1,18 @@
 import Header from "../components/header.tsx";
+import ListContainer from "../components/listContainer.tsx";
 import Sidebar from "../components/sidebar.tsx";
 
 export default function Home() {
   return (
     <div>
       <Header />
-      <main className="grid grid-cols-4 max-h-screen h-screen">
-        <aside className="col-span-1 h-8/10">
+      <main className="grid grid-cols-4 gap-4 max-h-screen h-screen">
+        <aside className="col-span-1 h-[80%]">
           <Sidebar />
         </aside>
-        <div className="col-span-3">
-          <h1 className="text-4xl font-bold text-white text-center">
-            Welcome to the Home Page
-          </h1>
-        </div>
+        <section className="col-span-3 m-2">
+          <ListContainer />
+        </section>
       </main>
     </div>
   );
