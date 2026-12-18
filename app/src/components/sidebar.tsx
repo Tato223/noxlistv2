@@ -22,7 +22,7 @@ export default function Sidebar() {
         </li>
       </ul>
 
-      <hr className="border-white/50" />
+      <hr className="border-white/50 my-4" />
 
       <a
         href="/submit"
