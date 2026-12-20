@@ -1,6 +1,6 @@
 export default function header() {
   return (
-    <header className="bg-[var(--header-color)] text-white p-2 flex justify-between items-center space-x-4">
+    <header className="bg-[var(--header-color)] text-white p-2 flex justify-between items-center space-x-4 sticky top-0 z-50">
       <a href="/">
         <h1 className="text-2xl font-bold w-1/4 min-w-[100px]">NoxList</h1>
       </a>

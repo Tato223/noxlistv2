@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div>
       <Header />
-      <main className="grid grid-cols-4 gap-4 max-h-screen h-screen">
+      <main className="grid grid-cols-4 gap-4 max-h-1/1 h-screen overflow-y-scroll">
         <aside className="col-span-1 h-[80%]">
           <Sidebar />
         </aside>
