@@ -1,7 +1,8 @@
 export interface Level {
-  levelName: string;
-  listPosition: number;
-  publisher: string; // or User, add later
-  firstVictor: string; // or User
-  CompletionID: string; // YouTube Video ID to grab link and thumbnail
+  level_id: string;
+  level_name: string;
+  list_position: number;
+  creator: string; // or User, add later
+  first_victor: string; // or User
+  completion_link: string; // YouTube Video ID to grab link and thumbnail
 }

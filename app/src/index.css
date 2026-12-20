@@ -12,4 +12,13 @@ html {
   box-sizing: border-box;
   min-height: 100dvh;
   max-height: fit-content;
+
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+html::-webkit-scrollbar {
+  display: none;
 }
