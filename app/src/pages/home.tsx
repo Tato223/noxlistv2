@@ -10,7 +10,7 @@ export default function Home() {
         <aside className="col-span-1 h-[80%] h-[80vh] flex-col">
           <Sidebar />
         </aside>
-        <section className="col-span-3 m-2">
+        <section className="col-span-3 m-2 max-h-screen">
           <ListContainer />
         </section>
       </main>

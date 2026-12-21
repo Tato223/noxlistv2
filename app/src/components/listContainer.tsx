@@ -21,7 +21,7 @@ const ListContainer = () => {
   }, []);
 
   return (
-    <div className="h-full flex flex-col gap-0 items-center overflow-y-scroll">
+    <div className="max-h-screen h-full flex flex-col gap-0 items-center overflow-y-scroll">
       {levels
         ? levels.map((level) => {
             return <ListEntry key={level.level_id} {...level} />;
