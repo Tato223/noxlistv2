@@ -1,4 +1,4 @@
-import type { Level } from "./types/levelTypes";
+import type { Level } from "../types/levelTypes.ts";
 
 export const fetchLevels = async (
   endpoint: string,
@@ -12,12 +12,12 @@ export const fetchLevels = async (
 };
 export default fetchLevels;
 
-export const fetchCurrentLevel = async (
+export const fetchCurrentLevelByPos = async (
   levelId: string,
   levelSetter: (level: Level) => void,
 ) => {
   const response = await fetch(
-    `${import.meta.env.VITE_BACKEND_API_URL}/levels/${levelId}`,
+    `${import.meta.env.VITE_BACKEND_API_URL}/levels/pos/${levelId}`,
   );
   const data: { data: Level } = await response.json();
   levelSetter(data.data);
