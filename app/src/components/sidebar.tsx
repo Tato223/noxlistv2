@@ -19,7 +19,7 @@ export default function Sidebar() {
 
         <a
           href="/rankings"
-          className="hover:bg-black/20 h-1/3 p-2 min-h-[40px] rounded transition-all ease duration-150 hover:transition-all hover:duration-150 w-full text-white-200 text-[clamp(14px,2vw,18px)]"
+          className="hover:bg-black/20 h-1/3 p-2 min-h-[40px] rounded transition-all ease duration-150 hover:transition-all hover:duration-150 w-full text-white-200"
         >
           Legacy List
         </a>
