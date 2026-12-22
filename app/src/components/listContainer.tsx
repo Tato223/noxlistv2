@@ -1,23 +1,13 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ListEntry from "./listEntry.tsx";
 import type { Level } from "../types/levelTypes.ts";
+import fetchLevels from "../services/apiService.ts";
 
 const ListContainer = () => {
   const [levels, setLevels] = useState<Level[]>([]);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(import.meta.env.VITE_BACKEND_API_URL);
-        const data: { data: Level[] } = await response.json();
-        console.log(data);
-        setLevels(data.data);
-      } catch (error) {
-        console.error("Failed to fetch data:", error);
-      }
-    };
-    fetchData();
+    fetchLevels("/levels", setLevels);
   }, []);
 
   return (
