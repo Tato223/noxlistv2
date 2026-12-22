@@ -10,7 +10,7 @@ const ListEntry = (props: ListEntryProps) => {
     <div className="w-9/10 p-4 border-b border-white/20">
       <article className="items-center flex bg-black/10 h-36 border border-white/10 rounded-md w-1/1 min-w-[450px] justify-around p-4 shadow-lg shadow-black/50 max-sm:flex-col max-sm:h-fit max-sm:w-full bg-[linear-gradient(210deg,rgba(255,255,255,0.05),rgba(0,0,0,0.05))]">
         <div className="p-2 w-1/3 justify-left max-sm:w-full max-sm:text-center">
-          <h3 className="text-xl font-bold text-white/90 max-sm:text-[clamp(24px,2.5vw,28px)]">
+          <h3 className="text-xl font-bold text-white/90 text-[clamp(18px,2.2vw,24px)] max-sm:text-[clamp(24px,2.4vw,26px)]">
             {props.list_position} - {props.level_name}
           </h3>
 
