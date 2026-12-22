@@ -3,6 +3,7 @@
 :root {
   --bg-color: #191919;
   --header-color: #862635;
+  --header-color-hover: #a23b4a;
 }
 
 html {
