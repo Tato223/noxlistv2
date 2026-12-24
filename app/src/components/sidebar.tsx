@@ -10,8 +10,7 @@ export default function Sidebar() {
   };
 
   return (
-    <div className=" shadow-lg shadow-black/50 border border-white/20 bg-[linear-gradient(100deg, rgba(255,255,255,0.05), rgba(0,0,0,0.05))] flex flex-col text-white m-2 p-4 w-full h-full gap-8 min-w-[180px] self-center relative rounded">
-      {/* <h2 className="text-xl font-bold mb-4">Sidebar</h2> */}
+    <div className=" shadow-lg shadow-black/50 border border-white/20 bg-[linear-gradient(100deg, rgba(255,255,255,0.05), rgba(0,0,0,0.05))] flex flex-col text-white m-2 p-4 w-full h-full gap-8 min-w-[180px] self-center relative rounded min-h-fit">
       <div className="gap-2 flex flex-col h-1/4 min-h-[120px] w-full items-start">
         <a
           href="/"
