@@ -3,6 +3,7 @@ import type User from "../types/userTypes.ts";
 import fetchCurrentUser from "../services/userService.ts";
 import UserAvatar from "./userAvatar.tsx";
 import LoginButton from "./loginButton.tsx";
+import LogoutButton from "./logoutButton.tsx";
 
 export default function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -24,7 +25,14 @@ export default function Header() {
 
       <nav className="flex gap-4 items-center w-fit min-w-[200px] justify-middle">
         <span className="flex gap-4 w-fit max-w-fit mr-4 items-center mx-auto">
-          {user ? <UserAvatar user={user} /> : <LoginButton />}
+          {user ? (
+            <>
+              <UserAvatar user={user} />
+              <LogoutButton />
+            </>
+          ) : (
+            <LoginButton />
+          )}
         </span>
       </nav>
     </header>
