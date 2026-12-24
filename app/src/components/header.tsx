@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import type User from "../types/userTypes.ts";
 import fetchCurrentUser from "../services/userService.ts";
+import UserAvatar from "./userAvatar.tsx";
+import LoginButton from "./loginButton.tsx";
 
 export default function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -22,23 +24,7 @@ export default function Header() {
 
       <nav className="flex gap-4 items-center w-fit min-w-[200px] justify-middle">
         <span className="flex gap-4 w-fit max-w-fit mr-4 items-center mx-auto">
-          {user ? (
-            <img
-              src={`https://cdn.discordapp.com/avatars/${user.discord_id}/${user.avatar_hash}.png`}
-              alt={user.username}
-              className="w-12 h-auto rounded-full border-2 border-black"
-            />
-          ) : (
-            <a
-              href={
-                import.meta.env.VITE_BACKEND_API_URL + "/auth/discord/login"
-              }
-            >
-              <button className="transition-all ease text-sm bg-white/90 text-black px-4 py-1 rounded-md hover:bg-gray-200 hover:cursor-pointer transtion-all ease hover:transition-all hover:duration-150 hover:translate-y-[1px] active:scale-104 ">
-                LOGIN
-              </button>
-            </a>
-          )}
+          {user ? <UserAvatar user={user} /> : <LoginButton />}
         </span>
       </nav>
     </header>
