@@ -1,9 +1,10 @@
-import MainLayout from "../layouts/mainLayout.tsx";
 import type { Level } from "../types/levelTypes.ts";
+import LevelInfoData from "../components/levelInfoData.tsx";
 import * as apiService from "../services/apiService.ts";
 import * as videoService from "../services/videoService.ts";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import LevelInfoLayout from "../layouts/levelInfoLayout.tsx";
 
 export default function LevelInfo() {
   const levelId: string | undefined = useParams().id;
@@ -18,14 +19,14 @@ export default function LevelInfo() {
   );
 
   return (
-    <MainLayout>
-      <div className=" mb-4 flex flex-col gap-4 items-center m-8 mt-4 bg-black/10 border border-white/10 rounded-md shadow-lg shadow-black/50 h-fit max-h-screen overflow-y-scroll w-7/10 mx-0 p-0 bg-[linear-gradient(to_top,_rgba(0,0,0,0.1),_rgba(0,0,0,0.3))]">
-        <div className="flex flex-col gap-2 w-2/3 min-w-fit text-center mt-8 bg-black/20 rounded-lg p-4">
-          <h2 className="text-3xl font-bold text-white/90 p-4 pb-2 ">
+    <LevelInfoLayout>
+      <div className=" mb-4 flex flex-col gap-0 items-center mt-4 bg-black/10 border border-white/20 rounded-md shadow-lg shadow-black/50 min-h-fit overflow-y-scroll w-full max-w-full max-h-[80dvh]">
+        <div className="flex flex-col w-2/3 w-fit text-center m-4 mb-0 p-4">
+          <h2 className="text-2xl font-bold text-white/90 p-0 pb-0 max-md:text-lg">
             #{level?.list_position} - {level?.level_name}
           </h2>
 
-          <p className="text-white/60 text-lg">
+          <p className="text-white/60 text-[clamp(0.8rem, 2vw, 1rem)]">
             by <em className="font-semibold text-white/90">{level?.creator}</em>
             , first completed by{" "}
             <em className="font-semibold text-white/90">
@@ -34,15 +35,25 @@ export default function LevelInfo() {
           </p>
         </div>
 
+        <hr className="border-white/10 border-1 w-8/10" />
+
         <iframe
           src={embedUrl}
-          className="m-4 shadow-md shadow-black/50 aspect-video max-w-8/10 w-full"
+          className="m-4 shadow-md shadow-black/50 aspect-video max-w-7/10 w-full mb-0"
           title="YouTube video player"
           referrerPolicy="strict-origin-when-cross-origin"
-          loading="lazy"
+          loading="eager"
         />
-        <div className="min-h-40 mx-4 my-4 flex flex-col w-9/10 bg-black/20 rounded-md overflow-y-scroll h-50 max-h-60"></div>
+        <div className="flex h-fit w-fit justify-center my-8  px-4 rounded-md">
+          <LevelInfoData props={{ dataLabel: "List Points", dataValue: 100 }} />
+          <LevelInfoData
+            props={{ dataLabel: "Level ID", dataValue: "521952" }}
+          />
+          <LevelInfoData
+            props={{ dataLabel: "NLW Tier", dataValue: "Merciless" }}
+          />
+        </div>
       </div>
-    </MainLayout>
+    </LevelInfoLayout>
   );
 }
