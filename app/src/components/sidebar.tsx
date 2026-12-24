@@ -10,14 +10,8 @@ export default function Sidebar() {
   };
 
   return (
-<<<<<<< HEAD
     <div className=" shadow-lg shadow-black/50 border border-white/20 bg-[linear-gradient(100deg, rgba(255,255,255,0.05), rgba(0,0,0,0.05))] flex flex-col text-white m-2 p-4 w-full h-full gap-8 min-w-[180px] self-center relative rounded min-h-fit">
       <div className="gap-2 flex flex-col h-1/4 min-h-[120px] w-full items-start">
-=======
-    <div className=" shadow-lg shadow-black/50 border border-white/20 bg-[linear-gradient(100deg, rgba(255,255,255,0.05), rgba(0,0,0,0.05))] flex flex-col text-white p-2 w-full h-full gap-8 min-w-[180px] self-center relative rounded">
-      {/* <h2 className="text-xl font-bold mb-4">Sidebar</h2> */}
-      <div className="gap-2 mt-2 flex flex-col h-1/4 min-h-[120px] w-full items-start">
->>>>>>> 0cf169007a9097bfecf377a58d0fb857c170b6d0
         <a
           href="/"
           onClick={() => handleSelect("top50")}
