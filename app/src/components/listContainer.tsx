@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ListEntry from "./listEntry.tsx";
 import type { Level } from "../types/levelTypes.ts";
-import fetchLevels from "../services/apiService.ts";
+import fetchLevels from "../services/levelService.ts";
 
 const ListContainer = () => {
   const [levels, setLevels] = useState<Level[]>([]);

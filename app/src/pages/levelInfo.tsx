@@ -1,6 +1,6 @@
 import type { Level } from "../types/levelTypes.ts";
 import LevelInfoData from "../components/levelInfoData.tsx";
-import * as apiService from "../services/apiService.ts";
+import * as apiService from "../services/levelService.ts";
 import * as videoService from "../services/videoService.ts";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
