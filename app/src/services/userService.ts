@@ -14,3 +14,16 @@ const fetchCurrentUser = async () => {
   }
 };
 export default fetchCurrentUser;
+
+const logoutUser = async () => {
+  const response = await fetch(
+    import.meta.env.VITE_BACKEND_API_URL + import.meta.env.VITE_LOGOUT_ENDPOINT,
+    {
+      method: "POST",
+      credentials: "include",
+    },
+  );
+  return response.ok;
+};
+
+export { logoutUser };
