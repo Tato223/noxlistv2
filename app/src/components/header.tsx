@@ -1,4 +1,16 @@
-export default function header() {
+import { useState, useEffect } from "react";
+import type User from "../types/userTypes.ts";
+import fetchCurrentUser from "../services/userService.ts";
+import UserAvatar from "./userAvatar.tsx";
+import LoginButton from "./loginButton.tsx";
+
+export default function Header() {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    fetchCurrentUser().then(setUser);
+  }, [user]);
+
   return (
     <header className="bg-[var(--header-color)] text-white p-2 flex justify-between items-center space-x-4 sticky top-0 z-50">
       <a href="/">
@@ -12,17 +24,7 @@ export default function header() {
 
       <nav className="flex gap-4 items-center w-fit min-w-[200px] justify-middle">
         <span className="flex gap-4 w-fit max-w-fit mr-4 items-center mx-auto">
-          <a href="/login">
-            <button className="transition-all ease text-sm bg-white/90 text-black px-4 py-1 rounded-md hover:bg-gray-200 hover:cursor-pointer transtion-all ease hover:transition-all hover:duration-150 hover:translate-y-[1px] active:scale-104 ">
-              LOGIN
-            </button>
-          </a>
-
-          <a href="/register">
-            <button className="text-white/50 border-1 border-white/0 bg-black/20 text-black px-4 py-1 text-sm rounded-md hover:bg-black/30 hover:cursor-pointer transition-all ease duration-250 hover:transition-all hover:duration-150">
-              SIGN UP
-            </button>
-          </a>
+          {user ? <UserAvatar user={user} /> : <LoginButton />}
         </span>
       </nav>
     </header>

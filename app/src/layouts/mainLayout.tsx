@@ -13,7 +13,9 @@ export default function MainLayout({
         <aside className="pr-12 col-span-1 h-[80%] h-[80vh] flex-col mt-4 ml-4 max-sm:hidden">
           <Sidebar />
         </aside>
-        <section className="col-span-3 m-2 max-h-screen">{children}</section>
+        <section className="col-span-3 m-2 max-h-screen flex justify-left">
+          {children}
+        </section>
       </main>
     </div>
   );
